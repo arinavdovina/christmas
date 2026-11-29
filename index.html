@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#183a53" />
+    <title>December 1 · Pip's Winter Quest</title>
+    <style>
+      :root {
+        --ink: #17384f;
+        --blue: #2464a1;
+        --paper: #fffdf8;
+        --mint: #d8f5e6;
+        --green: #116044;
+        --red: #a52c43;
+        --gold: #ffcf66;
+        --line: #b9ced8;
+        --shadow: 0 12px 32px #17384f12;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e7f1f5;
+        color: var(--ink);
+        font:
+          600 22px/1.4 ui-rounded,
+          "Trebuchet MS",
+          system-ui,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        touch-action: none;
+        min-width: 96px;
+        min-height: 96px;
+        border: 2px solid var(--line);
+        border-radius: 24px;
+        background: white;
+        padding: 14px 20px;
+        transition:
+          background 0.15s,
+          box-shadow 0.15s;
+      }
+      button:hover,
+      button:focus-visible {
+        outline: 4px solid #508cc8;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.selected {
+        background: #fff0bd;
+        border-color: #a66d00;
+      }
+      button.done,
+      .good {
+        background: var(--mint) !important;
+        border-color: var(--green) !important;
+      }
+      .bad {
+        background: #ffe2e7 !important;
+        border-color: var(--red) !important;
+      }
+      .primary {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .gold {
+        background: var(--gold);
+        border-color: #b67b14;
+      }
+      .hidden,
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        max-width: 1280px;
+        margin: auto;
+        padding: 20px 28px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 14px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex: 1;
+      }
+      .brand-icon {
+        font-size: 36px;
+        background: var(--paper);
+        border-radius: 18px;
+        padding: 8px 14px;
+      }
+      .brand strong {
+        font-size: 20px;
+        display: block;
+      }
+      .eyebrow {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .score {
+        font-size: 24px;
+        white-space: nowrap;
+      }
+      .progress {
+        height: 8px;
+        background: #cbdde5;
+        border-radius: 20px;
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+      .progress div {
+        background: #2e826b;
+        height: 100%;
+        transition: width 0.3s;
+      }
+      main {
+        background: var(--paper);
+        border-radius: 34px;
+        box-shadow: var(--shadow);
+        padding: 26px 32px;
+        position: relative;
+        overflow: hidden;
+        min-height: 540px;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .heading-text {
+        flex: 1;
+      }
+      h1 {
+        font-size: clamp(30px, 3.4vw, 46px);
+        line-height: 1.12;
+        margin: 5px 0 10px;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 28px;
+        margin: 12px 0;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .story {
+        font-size: 22px;
+        max-width: 870px;
+      }
+      .pip {
+        font-size: 68px;
+        background: #dceef5;
+        border-radius: 28px;
+        padding: 2px 12px;
+      }
+      .instruction {
+        color: #275677;
+        margin: 16px 0;
+        font-size: 22px;
+      }
+      .task {
+        position: relative;
+        min-height: 240px;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+      .card {
+        min-height: 128px;
+        min-width: 112px;
+        flex: 1;
+        max-width: 280px;
+      }
+      .emoji {
+        display: block;
+        font-size: 64px;
+        line-height: 1.15;
+        margin-bottom: 8px;
+      }
+      .word {
+        font-size: 28px;
+      }
+      .panel {
+        background: #edf4f7;
+        border-radius: 24px;
+        padding: 18px;
+        margin: 12px 0;
+      }
+      .prompt {
+        font-size: 30px;
+        text-align: center;
+        padding: 12px;
+      }
+      .hint {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .feedback {
+        min-height: 64px;
+        border-radius: 18px;
+        padding: 12px 18px;
+        margin-top: 18px;
+        background: #edf4f7;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .feedback.success {
+        background: var(--mint);
+        color: var(--green);
+      }
+      .feedback.error {
+        background: #ffe2e7;
+        color: #852137;
+      }
+      .feedback .icon {
+        font-size: 30px;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      footer .middle {
+        flex: 1;
+        text-align: center;
+        font-size: 16px;
+      }
+      footer button {
+        min-width: 150px;
+      }
+      .tools {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .tools button {
+        min-height: 96px;
+        font-size: 17px;
+        padding: 10px 14px;
+      }
+      .status {
+        flex: 1;
+        font-size: 16px;
+        min-width: 180px;
+      }
+      .privacy {
+        font-size: 17px;
+        font-weight: 500;
+        max-width: 700px;
+        margin: 16px auto;
+        text-align: center;
+      }
+      .start-art {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        font-size: 82px;
+      }
+      .date {
+        background: var(--gold);
+        border-radius: 18px;
+        font-size: 20px;
+        text-align: center;
+        padding: 8px 20px;
+        transform: rotate(-5deg);
+      }
+      .date strong {
+        display: block;
+        font-size: 54px;
+        line-height: 1.1;
+      }
+      .chip {
+        background: #e4edf2;
+        border-radius: 30px;
+        padding: 6px 14px;
+        font-size: 16px;
+        display: inline-block;
+      }
+      .slots {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 18px 0;
+      }
+      .slot {
+        min-width: 112px;
+        min-height: 112px;
+        border: 3px dashed #7c9db0;
+        border-radius: 22px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eef5f7;
+        text-align: center;
+        font-size: 25px;
+        flex: 1;
+      }
+      .slot.targeted {
+        background: #fff0bd;
+        border-color: #a66d00;
+      }
+      .drop-frame {
+        min-height: 142px;
+        width: 100%;
+        border: 4px dashed #6d9183;
+        background: #e7f5ee;
+        border-radius: 24px;
+        padding: 16px;
+        text-align: center;
+      }
+      .match-grid {
+        display: grid;
+        grid-template-columns: 1fr 100px 1fr;
+        gap: 14px;
+      }
+      .match-col {
+        display: grid;
+        gap: 16px;
+      }
+      .match-grid button {
+        max-width: none;
+        width: 100%;
+      }
+      .lines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .balloon {
+        border-radius: 50% 50% 45% 45%;
+        background: #ffe3b0;
+        min-height: 150px;
+        position: relative;
+      }
+      .memory {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .keyboard {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(96px, 1fr));
+        gap: 10px;
+      }
+      .keyboard button {
+        padding: 4px;
+      }
+      .typed {
+        font-size: 62px;
+        letter-spacing: 0.15em;
+        text-align: center;
+      }
+      .scene {
+        position: relative;
+        background: linear-gradient(#cbe9f7 65%, #f6fcff 65%);
+        border: 2px solid #9bbdcc;
+        border-radius: 26px;
+        padding: 22px;
+        min-height: 200px;
+      }
+      .scene button {
+        background: #ffffffbd;
+      }
+      .doors button {
+        min-height: 170px;
+        border-radius: 45px 45px 12px 12px;
+        flex: 1;
+        max-width: 300px;
+      }
+      .doors .yes {
+        background: #d8f5e6;
+        border: 4px solid #116044;
+      }
+      .doors .no {
+        background: #ffe2e7;
+        border: 4px solid #a52c43;
+      }
+      .catch-field {
+        height: 300px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(#d9eef8, #f5fbff);
+        border-radius: 24px;
+        border: 2px solid #bad4e1;
+      }
+      .falling {
+        position: absolute;
+        top: 0;
+        left: 0;
+        min-width: 120px;
+        min-height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border: 3px solid #53778e;
+        border-radius: 22px;
+        font-size: 25px;
+        pointer-events: none;
+      }
+      .basket {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 150px;
+        height: 64px;
+        text-align: center;
+        font-size: 50px;
+        line-height: 64px;
+        background: #ffd78a;
+        border-radius: 18px 18px 30px 30px;
+        pointer-events: none;
+      }
+      .puppet {
+        font-size: 110px;
+        text-align: center;
+      }
+      .bubble {
+        font-size: 30px;
+        background: white;
+        border: 3px solid #acc9d6;
+        border-radius: 28px;
+        padding: 18px;
+        text-align: center;
+      }
+      .reward {
+        font-size: 92px;
+        text-align: center;
+      }
+      .review {
+        display: grid;
+        gap: 12px;
+      }
+      .review p {
+        background: #edf4f7;
+        border-radius: 18px;
+        padding: 12px;
+        margin: 0;
+        font-size: 18px;
+      }
+      .counter {
+        font-size: 16px;
+        text-align: center;
+        margin: 8px;
+      }
+      .drag-ghost {
+        position: fixed;
+        z-index: 1000;
+        pointer-events: none;
+        max-width: 250px;
+        opacity: 0.9;
+        background: #fff0bd;
+        border: 3px solid #966400;
+        border-radius: 22px;
+        padding: 18px;
+        transform: translate(-50%, -50%);
+        font-size: 26px;
+        box-shadow: 0 12px 30px #17384f40;
+      }
+      .dragging {
+        opacity: 0.35;
+      }
+      #cursor {
+        position: fixed;
+        z-index: 1200;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        background: conic-gradient(var(--gold) var(--hold, 0%), #244f7970 0);
+        padding: 6px;
+        display: none;
+        box-shadow: 0 0 0 3px white;
+      }
+      #cursor::after {
+        content: "";
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #245d96;
+      }
+      #cursor.pinch::after {
+        background: #e29b16;
+      }
+      #line-live {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 900;
+      }
+      #camera-box {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        width: 130px;
+        height: 100px;
+        border: 3px solid white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        pointer-events: none;
+        z-index: 800;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scaleX(-1);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #17384fd9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 850;
+        padding: 20px;
+      }
+      .modal-inner {
+        max-width: 800px;
+        max-height: 90vh;
+        overflow: auto;
+        background: var(--paper);
+        border-radius: 30px;
+        padding: 28px;
+      }
+      .modal-inner li {
+        margin: 12px 0;
+      }
+      .modal-inner h2 {
+        font-size: 32px;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          padding: 12px;
+        }
+        main {
+          padding: 20px;
+        }
+        .keyboard {
+          grid-template-columns: repeat(4, minmax(96px, 1fr));
+        }
+        .memory {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .match-grid {
+          grid-template-columns: 1fr 45px 1fr;
+        }
+        .pip {
+          font-size: 50px;
+        }
+        .story {
+          font-size: 20px;
+        }
+        #camera-box {
+          width: 100px;
+          height: 76px;
+          right: 6px;
+          bottom: 6px;
+        }
+        .tools {
+          padding-right: 105px;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          font-size: 20px;
+        }
+        .brand strong {
+          font-size: 17px;
+        }
+        .eyebrow {
+          font-size: 12px;
+        }
+        .score {
+          font-size: 19px;
+        }
+        main {
+          padding: 16px;
+          border-radius: 24px;
+        }
+        .keyboard {
+          grid-template-columns: repeat(3, minmax(96px, 1fr));
+          gap: 5px;
+        }
+        .row {
+          gap: 10px;
+        }
+        .card {
+          min-width: 96px;
+          padding: 10px;
+        }
+        .word {
+          font-size: 23px;
+        }
+        .emoji {
+          font-size: 50px;
+        }
+        footer {
+          gap: 8px;
+        }
+        footer button {
+          min-width: 96px;
+          padding: 10px;
+        }
+        footer .middle {
+          font-size: 14px;
+        }
+        .slots {
+          gap: 8px;
+        }
+        .slot {
+          min-width: 96px;
+        }
+        .match-grid {
+          grid-template-columns: 1fr 24px 1fr;
+          gap: 5px;
+        }
+        .start-art {
+          font-size: 58px;
+          gap: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">❄️</span>
+          <div>
+            <span class="eyebrow">A little winter adventure</span
+            ><strong>Pip's Winter Quest</strong>
+          </div>
+        </div>
+        <div id="score" class="score">⭐ 0 / 15</div>
+      </header>
+      <div
+        class="progress"
+        role="progressbar"
+        aria-label="Lesson progress"
+        aria-valuemin="0"
+        aria-valuemax="15"
+      >
+        <div id="progress"></div>
+      </div>
+      <main id="main">
+        <div class="heading">
+          <div class="heading-text">
+            <span id="label" class="chip"></span>
+            <h1 id="title"></h1>
+          </div>
+          <div class="pip" aria-label="Pip the penguin">🐧</div>
+        </div>
+        <p id="story" class="story"></p>
+        <p id="instruction" class="instruction"></p>
+        <div id="task" class="task"></div>
+        <div
+          id="feedback"
+          class="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </main>
+      <footer>
+        <button id="back" data-action="back">Back</button>
+        <div class="middle">
+          <strong id="page"></strong><br /><span id="attempts"></span>
+        </div>
+        <button id="next" data-action="next" class="primary">Next</button>
+      </footer>
+      <div class="tools">
+        <button id="camera" data-action="camera">Start camera</button
+        ><button data-action="sound" id="sound">Sound: on</button
+        ><button data-action="help">How to play</button>
+        <div id="status" class="status" role="status">
+          Mouse ready. Camera is optional.
+        </div>
+      </div>
+    </div>
+    <div id="cursor" aria-hidden="true"></div>
+    <svg id="line-live" aria-hidden="true"></svg>
+    <div id="camera-box" hidden>
+      <video id="video" autoplay playsinline muted></video>
+    </div>
+    <div id="modal" class="modal" hidden>
+      <div
+        class="modal-inner"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="help-title"
+      >
+        <h2 id="help-title">Your magic hand ✨</h2>
+        <ul>
+          <li>☝️ Point. Stay on a button for a little moment (0.8 seconds).</li>
+          <li>🤏 Pinch to pick up. Move. Open your fingers to drop.</li>
+          <li>🔗 Pinch a word. Draw a line to its picture. Let go.</li>
+          <li>🖐️ Open your hand. Swipe left for Next, right for Back.</li>
+          <li>
+            ⌨️ Point at a letter. Stay to type. Move away before the next
+            letter.
+          </li>
+        </ul>
+        <p class="hint">
+          Keep one hand in view, in good light. Next opens when the task is
+          done. On a small screen, point near the top or bottom to scroll.
+        </p>
+        <p class="hint">
+          Mouse: click, or drag and drop. You can also click a card, then its
+          place. Keyboard: Tab and Enter.
+        </p>
+        <button data-action="close" class="primary">Let's play</button>
+      </div>
+    </div>
+    <!-- Edit lesson content and answers here. Each task has two independent attempts. -->
+    <script id="lesson-data" type="application/json">
+      [
+        {
+          "title": "Hello, December!",
+          "aspect": "Let's begin",
+          "story": "It is the first of December. Pip wants to play. Help Pip!",
+          "newWords": ["winter", "snow"],
+          "tasks": [
+            {
+              "type": "start",
+              "instruction": "Point at the snow. Hold. Let's go!",
+              "options": [["snow", "❄️", "snow"]],
+              "answer": "snow",
+              "hint": "Snow is white. Look for ❄️.",
+              "explain": "❄️ Snow! It is winter."
+            }
+          ]
+        },
+        {
+          "title": "Pip needs a hat",
+          "aspect": "Read",
+          "story": "Pip has a hat and a scarf.",
+          "newWords": ["hat", "scarf"],
+          "tasks": [
+            {
+              "type": "match",
+              "instruction": "Join each word to its picture.",
+              "words": ["hat", "scarf"],
+              "pictures": [
+                ["scarf", "🧣"],
+                ["hat", "🧢"]
+              ],
+              "answer": {
+                "hat": "hat",
+                "scarf": "scarf"
+              },
+              "hint": "A hat goes on your head.",
+              "explain": "hat 🧢 · scarf 🧣"
+            }
+          ]
+        },
+        {
+          "title": "Say hello to Pip",
+          "aspect": "Speak",
+          "story": "Pip says, “Hello!”",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "dialogue",
+              "instruction": "Choose. Then say it to Pip.",
+              "options": [
+                ["bye", "👋", "Goodbye!"],
+                ["hello", "🐧", "Hello, Pip!"],
+                ["hi", "👋", "Hi, Pip!"]
+              ],
+              "answer": ["hello", "hi"],
+              "response": "Hello, friend! Let's go!",
+              "hint": "We say Hello when we meet.",
+              "explain": "Hello, Pip!",
+              "say": "Hello, Pip!",
+              "responses": {
+                "hello": "Hello, friend! Let’s go!",
+                "hi": "Hi, friend! It is winter!"
+              },
+              "sayByChoice": {
+                "hello": "Hello, Pip!",
+                "hi": "Hi, Pip!"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Warm clothes",
+          "aspect": "Words",
+          "story": "Pip has boots and a coat.",
+          "newWords": ["boots", "coat"],
+          "tasks": [
+            {
+              "type": "balloon",
+              "instruction": "Pop “boots”.",
+              "options": [
+                ["coat", "🧥", "coat"],
+                ["boots", "🥾", "boots"],
+                ["hat", "🧢", "hat"]
+              ],
+              "answer": "boots",
+              "hint": "Boots go on your feet.",
+              "explain": "boots 🥾"
+            },
+            {
+              "type": "filter",
+              "instruction": "Move the clothes into the bag. Then check.",
+              "options": [
+                ["snow", "❄️", "snow"],
+                ["boots", "🥾", "boots"],
+                ["coat", "🧥", "coat"]
+              ],
+              "answer": ["boots", "coat"],
+              "hint": "Wear boots and a coat. Do not pack snow!",
+              "explain": "The bag: boots + coat."
+            }
+          ]
+        },
+        {
+          "title": "Find Pip",
+          "aspect": "Read",
+          "story": "Pip is ready. Where is Pip?",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "choice",
+              "instruction": "Read. Point at the right picture.",
+              "prompt": "Pip has a red hat.",
+              "art": "penguin",
+              "options": [
+                ["blue", "🐧🔵🧢", "blue hat"],
+                ["red", "🐧🔴🧢", "red hat"],
+                ["scarf", "🐧🧣", "scarf"]
+              ],
+              "hideLabels": true,
+              "answer": "red",
+              "hint": "Look for the red hat.",
+              "explain": "Pip has a red hat. 🐧🔴🧢"
+            }
+          ]
+        },
+        {
+          "title": "Pip's little bag",
+          "aspect": "Words",
+          "story": "Can you find Pip's things?",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "memory",
+              "instruction": "Find four pairs: a word and a picture.",
+              "cards": [
+                ["hat", "word", "hat"],
+                ["snow", "picture", "❄️"],
+                ["boots", "word", "boots"],
+                ["scarf", "picture", "🧣"],
+                ["snow", "word", "snow"],
+                ["hat", "picture", "🧢"],
+                ["scarf", "word", "scarf"],
+                ["boots", "picture", "🥾"]
+              ],
+              "answer": ["hat", "scarf", "boots", "snow"],
+              "hint": "Remember where each picture is.",
+              "explain": "hat 🧢 · scarf 🧣 · boots 🥾 · snow ❄️"
+            }
+          ]
+        },
+        {
+          "title": "Brr! It is cold",
+          "aspect": "Read",
+          "story": "Pip is outside. It is cold!",
+          "newWords": ["cold"],
+          "tasks": [
+            {
+              "type": "gap",
+              "instruction": "Move one word into the gap.",
+              "prompt": "🧥 Pip has a ___.",
+              "options": [
+                ["hat", "", "hat"],
+                ["coat", "", "coat"],
+                ["snow", "", "snow"]
+              ],
+              "answer": "coat",
+              "hint": "Look at the picture: 🧥.",
+              "explain": "Pip has a coat."
+            }
+          ]
+        },
+        {
+          "title": "A little word magic",
+          "aspect": "Words",
+          "story": "Pip's hat is in the bag.",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "choice",
+              "instruction": "Which one is NOT clothes?",
+              "options": [
+                ["scarf", "🧣", "scarf"],
+                ["apple", "🍎", "apple"],
+                ["hat", "🧢", "hat"]
+              ],
+              "answer": "apple",
+              "hint": "You eat this. You do not wear it.",
+              "explain": "An apple is food. A hat and a scarf are clothes."
+            },
+            {
+              "type": "keyboard",
+              "instruction": "Type the first letter of “hat”.",
+              "prompt": "🧢 _ a t",
+              "answer": "H",
+              "hint": "Hat starts with H.",
+              "explain": "H is the first letter of hat."
+            }
+          ]
+        },
+        {
+          "title": "Who is by the tree?",
+          "aspect": "Read",
+          "story": "Pip has a coat. Pip goes to a tree. Pip sees a fox.",
+          "newWords": ["tree", "fox"],
+          "tasks": [
+            {
+              "type": "order",
+              "instruction": "Put the pictures in story order. Then check.",
+              "options": [
+                ["fox", "🐧🦊", "Pip sees a fox."],
+                ["coat", "🐧🧥", "Pip has a coat."],
+                ["tree", "🐧🌲", "Pip goes to a tree."]
+              ],
+              "answer": ["coat", "tree", "fox"],
+              "hint": "First the coat. Then the tree. Then the fox.",
+              "explain": "1 🧥 coat · 2 🌲 tree · 3 🦊 fox"
+            }
+          ]
+        },
+        {
+          "title": "Let's help Fox",
+          "aspect": "Speak",
+          "story": "Fox is cold. Pip can help.",
+          "newWords": ["help"],
+          "tasks": [
+            {
+              "type": "sentence",
+              "instruction": "Build the sentence. Then say it.",
+              "prompt": "Pip says…",
+              "options": [
+                ["you", "", "you."],
+                ["help", "", "help"],
+                ["I", "", "I"],
+                ["can", "", "can"]
+              ],
+              "answer": ["I", "can", "help", "you"],
+              "hint": "Start with I. Then can.",
+              "explain": "I can help you.",
+              "say": "I can help you."
+            }
+          ]
+        },
+        {
+          "title": "Catch warm clothes",
+          "aspect": "Words",
+          "story": "Catch a hat, a scarf and a coat for Fox.",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "catch",
+              "instruction": "Move your hand-basket. Catch only the clothes.",
+              "options": [
+                ["hat", "", "hat"],
+                ["apple", "", "apple"],
+                ["scarf", "", "scarf"],
+                ["cat", "", "cat"],
+                ["coat", "", "coat"]
+              ],
+              "answer": ["hat", "scarf", "coat"],
+              "hint": "Catch hat, scarf and coat. Let apple and cat fall.",
+              "explain": "Warm clothes: hat + scarf + coat."
+            }
+          ]
+        },
+        {
+          "title": "A scarf for Fox",
+          "aspect": "Read",
+          "story": "Pip gives Fox a scarf.",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "doors",
+              "instruction": "Move the card to Yes or No.",
+              "prompt": "🧣 This is a hat.",
+              "answer": "no",
+              "hint": "Look: it is a scarf, not a hat.",
+              "explain": "No. This is a scarf."
+            },
+            {
+              "type": "sentence",
+              "instruction": "Build the sentence. Then check.",
+              "options": [
+                ["scarf", "", "scarf."],
+                ["a", "", "a"],
+                ["This", "", "This"],
+                ["is", "", "is"]
+              ],
+              "answer": ["This", "is", "a", "scarf"],
+              "hint": "Start with This is.",
+              "explain": "This is a scarf."
+            }
+          ]
+        },
+        {
+          "title": "A winter surprise",
+          "aspect": "Words",
+          "story": "Look! A star is by the tree.",
+          "newWords": ["star"],
+          "tasks": [
+            {
+              "type": "scene",
+              "instruction": "Find: star · tree · snow.",
+              "options": [
+                ["fox", "🦊", "fox"],
+                ["star", "⭐", "star"],
+                ["hat", "🧢", "hat"],
+                ["snow", "❄️", "snow"],
+                ["tree", "🌲", "tree"]
+              ],
+              "answer": ["star", "tree", "snow"],
+              "hideLabels": true,
+              "hint": "Look for ⭐, 🌲 and ❄️.",
+              "explain": "star ⭐ · tree 🌲 · snow ❄️"
+            }
+          ]
+        },
+        {
+          "title": "You are the voices!",
+          "aspect": "Speak",
+          "story": "Be Fox. Then be Pip.",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "puppet",
+              "instruction": "Be Fox. Say the words. Then choose “I said it”.",
+              "character": "🦊",
+              "say": "I am cold.",
+              "answer": "self",
+              "hint": "Say: I am cold.",
+              "explain": "Fox says: I am cold."
+            },
+            {
+              "type": "puppet",
+              "instruction": "Be Pip. Say the words. Then choose “I said it”.",
+              "character": "🐧",
+              "say": "Here is a scarf.",
+              "answer": "self",
+              "hint": "Say: Here is a scarf.",
+              "explain": "Pip says: Here is a scarf."
+            }
+          ]
+        },
+        {
+          "title": "What happens next?",
+          "aspect": "Read",
+          "story": "Pip and Fox have warm clothes. They want to play outside.",
+          "newWords": [],
+          "tasks": [
+            {
+              "type": "choice",
+              "instruction": "Read. Choose the ending.",
+              "options": [
+                ["bed", "🛏️", "They go to bed."],
+                ["play", "❄️", "They play in the snow."]
+              ],
+              "answer": "play",
+              "hint": "They want to play outside.",
+              "explain": "They play in the snow."
+            },
+            {
+              "type": "ending",
+              "instruction": "Where do they play? Choose your ending.",
+              "options": [
+                ["tree", "🌲", "By the tree."],
+                ["snow", "⛄", "In the snow."]
+              ],
+              "answer": ["tree", "snow"],
+              "responses": {
+                "tree": "Pip and Fox play by the tree. The star is for you!",
+                "snow": "Pip and Fox play in the snow. The star is for you!"
+              },
+              "hint": "Both places are good!",
+              "explain": "You choose the end of the story."
+            }
+          ]
+        },
+        {
+          "title": "A star for you!",
+          "aspect": "Well done",
+          "story": "Pip and Fox are warm and happy. Thank you, friend!",
+          "newWords": [],
+          "tasks": []
+        }
+      ]
+    </script>
+    <script>
+      "use strict";
+      // No storage, uploads, microphone or analytics. All lesson state is in memory.
+      const slides = JSON.parse(
+        document.getElementById("lesson-data").textContent,
+      );
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) =>
+        String(v).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const states = slides.map((s) => ({
+        tasks: s.tasks.map(() => ({
+          tries: 0,
+          done: false,
+          assisted: false,
+          errors: [],
+          value: null,
+        })),
+        phase: 0,
+      }));
+      let index = 0,
+        activity = {},
+        selected = null,
+        drag = null,
+        muted = false,
+        audioContext = null,
+        ending = "",
+        reviewQueue = [],
+        reviewPosition = 0;
+      let timers = [],
+        fallFrame = 0,
+        lastMouse = 0,
+        modalReturn = null;
+      const task = () => slides[index].tasks[states[index].phase];
+      const state = () => states[index].tasks[states[index].phase];
+      const spokenText = () =>
+        task().sayByChoice?.[state().value] || task().say;
+      const finished = (i) =>
+        slides[i].tasks.length > 0 && states[i].tasks.every((s) => s.done);
+      const earned = (i) =>
+        finished(i) && states[i].tasks.every((s) => !s.assisted);
+      function button(label, action, value = "", cls = "", attrs = "") {
+        return `<button class="${cls}" data-action="${action}" data-value="${esc(value)}" ${attrs}>${label}</button>`;
+      }
+      function penguin(kind) {
+        const c = kind === "red" ? "#c93448" : "#347bc0";
+        return `<svg width="132" height="142" viewBox="0 0 132 142" aria-hidden="true"><ellipse cx="66" cy="128" rx="48" ry="9" fill="#cee2ec"/><ellipse cx="66" cy="79" rx="42" ry="53" fill="#193a50"/><ellipse cx="66" cy="90" rx="29" ry="36" fill="#fffaf0"/><circle cx="51" cy="61" r="12" fill="white"/><circle cx="81" cy="61" r="12" fill="white"/><circle cx="53" cy="62" r="4" fill="#193a50"/><circle cx="79" cy="62" r="4" fill="#193a50"/><path d="M57 73 L75 73 L66 83Z" fill="#f6ae34"/>${kind === "scarf" ? '<path d="M32 87H100V99H84V125H68V99H32Z" fill="#39906c"/>' : `<path d="M28 43Q31 6 66 6Q101 6 104 43Z" fill="${c}"/><rect x="23" y="36" width="86" height="15" rx="7" fill="${c}"/><circle cx="66" cy="8" r="8" fill="#fffaf0"/>`}</svg>`;
+      }
+      function option(o, action = "pick", cls = "card", extra = "") {
+        return button(
+          `${task()?.art === "penguin" ? penguin(o[0]) : o[1] ? `<span class="emoji" aria-hidden="true">${esc(o[1])}</span>` : ""}${task()?.hideLabels ? "" : `<span class="word">${esc(o[2])}</span>`}`,
+          action,
+          o[0],
+          cls,
+          `aria-label="${esc(o[2] || o[0])}" ${extra}`,
+        );
+      }
+      function later(fn, ms) {
+        timers.push(setTimeout(fn, ms));
+      }
+      function clearActivity() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        cancelAnimationFrame(fallFrame);
+        fallFrame = 0;
+        cancelDrag();
+        selected = null;
+        resetHold();
+        activity = {};
+        $("task").classList.remove("bad");
+      }
+      function feedback(message, kind = "") {
+        $("feedback").className = "feedback " + kind;
+        $("feedback").innerHTML =
+          `<span class="icon">${kind === "success" ? "⭐" : kind === "error" ? "♡" : "❄️"}</span><span>${esc(message)}</span>`;
+      }
+      function tone(ok = true) {
+        if (muted) return;
+        try {
+          audioContext ||= new (window.AudioContext ||
+            window.webkitAudioContext)();
+          audioContext.resume();
+          const t = audioContext.currentTime;
+          [ok ? 523 : 330, ok ? 784 : 294].forEach((f, i) => {
+            const o = audioContext.createOscillator(),
+              g = audioContext.createGain();
+            o.type = "sine";
+            o.frequency.value = f;
+            o.connect(g);
+            g.connect(audioContext.destination);
+            g.gain.setValueAtTime(0.0001, t + i * 0.13);
+            g.gain.exponentialRampToValueAtTime(0.09, t + i * 0.13 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.13 + 0.22);
+            o.start(t + i * 0.13);
+            o.stop(t + i * 0.13 + 0.24);
+          });
+        } catch {}
+      }
+      function say(text) {
+        if (muted || !("speechSynthesis" in window)) return;
+        const voice = speechSynthesis
+          .getVoices()
+          .find((v) => v.localService && /^en[-_]/i.test(v.lang));
+        if (!voice) {
+          feedback(
+            "Read the words with your teacher. An offline English voice is not available.",
+          );
+          return;
+        }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.voice = voice;
+        u.lang = voice.lang;
+        u.rate = 0.78;
+        speechSynthesis.speak(u);
+      }
+      function updateChrome() {
+        const count = states.filter((_, i) => finished(i)).length;
+        $("score").textContent =
+          `⭐ ${states.filter((_, i) => earned(i)).length} / 15`;
+        $("progress").style.width = `${(count / 15) * 100}%`;
+        $("progress").parentElement.setAttribute("aria-valuenow", count);
+        $("page").textContent = `${index + 1} / 16`;
+        $("attempts").textContent =
+          index === 15
+            ? "Your winter story"
+            : `Part ${states[index].phase + 1}/${slides[index].tasks.length} · ${state().done ? "Done" : `${Math.max(0, 2 - state().tries)} ${state().tries === 1 ? "try" : "tries"}`}`;
+        $("back").disabled = index === 0;
+        $("next").disabled = index === 15 || !finished(index);
+        $("next").textContent = reviewQueue.length ? "Review next" : "Next";
+      }
+      function render() {
+        clearActivity();
+        const s = slides[index];
+        $("label").textContent = s.aspect;
+        $("title").textContent = s.title;
+        $("story").textContent = index === 15 && ending ? ending : s.story;
+        $("instruction").textContent =
+          task()?.instruction || "You helped Pip and Fox.";
+        $("task").innerHTML = "";
+        updateChrome();
+        if (index === 15) {
+          renderSummary();
+          return;
+        }
+        if (state().done) {
+          renderDone();
+          return;
+        }
+        feedback("You can do it!");
+        renderTask();
+      }
+      function renderDone() {
+        $("task").classList.remove("bad");
+        const t = task();
+        $("task").innerHTML =
+          `<div class="reward">${state().assisted ? "🐧" : "⭐"}</div><div class="prompt">${esc(t.explain)}</div>${states[index].phase < slides[index].tasks.length - 1 ? `<div class="row">${button("Keep going", "phase", "", "primary")}</div>` : ""}`;
+        feedback(
+          state().assisted
+            ? "We did it together. You can practise again at the end."
+            : "Great work! You helped Pip.",
+          "success",
+        );
+        updateChrome();
+      }
+      function complete() {
+        state().done = true;
+        tone(true);
+        renderDone();
+      }
+      function win() {
+        const t = task();
+        if (t.say) {
+          activity.speaking = true;
+          $("task").innerHTML =
+            `<div class="puppet">🐧</div><div class="bubble">${esc(spokenText())}</div><p class="hint">Say it aloud. Then tell Pip you said it.</p><div class="row">${button("Hear it", "hear", "", "")}${button("I said it", "said", "", "primary")}</div>`;
+          feedback(
+            t.responses?.[state().value] ||
+              t.response ||
+              "Good! Now say the words.",
+            "success",
+          );
+          tone(true);
+        } else complete();
+      }
+      function wrong(detail = "") {
+        if (state().done || activity.locked) return;
+        state().tries++;
+        state().errors.push(detail || task().hint);
+        tone(false);
+        updateChrome();
+        feedback(
+          state().tries >= 2
+            ? `Let's learn together. ${task().explain}`
+            : `Try again. ${task().hint}`,
+          "error",
+        );
+        $("task").classList.add("bad");
+        later(() => $("task").classList.remove("bad"), 450);
+        if (state().tries >= 2) {
+          state().assisted = true;
+          activity.locked = true;
+          cancelAnimationFrame(fallFrame);
+          $("task").innerHTML =
+            `<div class="reward">🐧💛</div><div class="prompt">${esc(task().explain)}</div><p class="hint">Look at the answer. ${task().say ? "Say the words with Pip." : "Let’s remember it together."}</p><div class="row">${task().say ? button("Hear it", "hear") : ""}${button("I understand", "guided", "", "primary")}</div>`;
+        }
+      }
+      function renderTask() {
+        const t = task(),
+          box = $("task");
+        activity = {
+          values: [],
+          matches: [],
+          flipped: [],
+          pairs: [],
+          slots: [],
+          typed: "",
+          locked: false,
+        };
+        let html = "";
+        switch (t.type) {
+          case "start":
+            html = `<div class="start-art"><span>🐧</span><div class="date">DECEMBER<strong>1</strong></div><span>🌲</span></div><div class="row">${option(t.options[0], "pick", "card gold")}</div><p class="privacy">Your camera stays on this device. This page does not save or send your video. No microphone is used. Ask an adult to help start the camera.</p>`;
+            break;
+          case "match":
+            html = `<div class="match-grid"><div class="match-col">${t.words.map((w) => button(esc(w), "source", w, "card", 'data-drag="true"')).join("")}</div><div></div><div class="match-col">${t.pictures.map((p) => button(`<span class="emoji">${p[1]}</span>`, "target", p[0], "card", `data-drop="${p[0]}" aria-label="${p[0]} picture"`)).join("")}</div></div><svg class="lines" id="matches"></svg>`;
+            break;
+          case "choice":
+          case "dialogue":
+          case "ending":
+          case "balloon":
+            html = `${t.prompt ? `<div class="prompt">${esc(t.prompt)}</div>` : ""}<div class="row">${t.options.map((o) => option(o, "pick", t.type === "balloon" ? "card balloon" : "card")).join("")}</div>`;
+            break;
+          case "filter":
+            html = `<div class="row" id="bank">${t.options.map((o) => option(o, "source", "card", 'data-drag="true"')).join("")}</div><button class="drop-frame" data-action="target" data-drop="bag" data-value="bag">🎒 Clothes bag<br><span id="bag-items" class="hint">Drop here</span></button><div class="row">${button("Check", "check", "", "primary")}${button("Reset", "reset")}</div>`;
+            break;
+          case "memory":
+            html = `<div class="grid memory">${t.cards.map((_, i) => button("❄️", "memory", i, "card", `aria-label="Card ${i + 1}"`)).join("")}</div>`;
+            break;
+          case "gap":
+            html = `<div class="prompt">${esc(t.prompt)}</div><div class="slots"><button class="slot" data-action="target" data-value="gap" data-drop="gap">?</button></div><div class="row">${t.options.map((o) => option(o, "source", "card", 'data-drag="true"')).join("")}</div>`;
+            break;
+          case "keyboard":
+            html = `<div class="prompt">${esc(t.prompt)}</div><div class="typed" id="typed">_</div><div class="keyboard">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+              .split("")
+              .map((c) => button(c, "letter", c))
+              .join(
+                "",
+              )}</div><div class="row panel">${button("Erase", "erase")}${button("Done", "check", "", "primary")}</div>`;
+            break;
+          case "order":
+          case "sentence":
+            html = `${t.prompt ? `<div class="prompt">${esc(t.prompt)}</div>` : ""}<div class="slots">${t.answer.map((_, i) => `<button class="slot" data-action="target" data-value="${i}" data-drop="${i}">${i + 1}</button>`).join("")}</div><div class="row" id="bank">${t.options.map((o) => option(o, "source", "card", 'data-drag="true"')).join("")}</div><div class="row panel">${button("Check", "check", "", "primary")}${button("Reset", "reset")}</div>`;
+            break;
+          case "catch":
+            html = `<p class="counter" id="caught">0 / 3</p><div class="catch-field" id="field"><div class="falling" id="falling"></div><div class="basket" id="basket">🧺</div></div><div class="row">${button("Start", "catchStart", "", "primary")}${button("Pause", "pause", "", "", "disabled")}</div><p class="hint">Move left and right. Missed clothes come back. Keyboard: left / right arrows.</p>`;
+            break;
+          case "doors":
+            html = `<div class="row">${button(esc(t.prompt), "source", "card", "card", 'data-drag="true"')}</div><div class="row doors">${button("✓ Yes", "target", "yes", "yes", 'data-drop="yes"')}${button("✕ No", "target", "no", "no", 'data-drop="no"')}</div>`;
+            break;
+          case "scene":
+            html = `<div class="scene row">${t.options.map((o) => option(o)).join("")}</div><p id="found" class="counter">0 / ${t.answer.length}</p>`;
+            break;
+          case "puppet":
+            html = `<div class="puppet">${t.character}</div><div class="bubble">${esc(t.say)}</div><div class="row panel">${button("Hear it", "hear")}${button("I said it", "said", "", "primary")}</div><p class="hint">Speak aloud. Pip does not record or check your voice.</p>`;
+            break;
+        }
+        box.innerHTML = html;
+        if (t.type === "memory") {
+          activity.busy = true;
+          const cards = [...box.querySelectorAll('[data-action="memory"]')];
+          cards.forEach((el, i) => {
+            el.textContent = t.cards[i][2];
+            el.disabled = true;
+          });
+          feedback("Look and remember. Four seconds!");
+          later(() => {
+            cards.forEach((el) => {
+              el.textContent = "❄️";
+              el.disabled = false;
+            });
+            activity.busy = false;
+            feedback("Now find the pairs. You can do it!");
+          }, 4000);
+        }
+      }
+      function choose(value, el) {
+        const t = task();
+        if (t.type === "scene") {
+          if (activity.values.includes(value)) return;
+          if (t.answer.includes(value)) {
+            activity.values.push(value);
+            el.classList.add("done");
+            el.disabled = true;
+            $("found").textContent =
+              `${activity.values.length} / ${t.answer.length}`;
+            feedback("Yes! Keep looking.", "success");
+            tone();
+            if (activity.values.length === t.answer.length) win();
+          } else wrong(value);
+          return;
+        }
+        const correct = Array.isArray(t.answer)
+          ? t.answer.includes(value)
+          : t.answer === value;
+        if (correct) {
+          state().value = value;
+          if (t.type === "ending") ending = t.responses[value];
+          win();
+        } else {
+          el.classList.add("bad");
+          later(() => el.classList.remove("bad"), 500);
+          wrong(el.textContent.trim());
+        }
+      }
+      function selectSource(value, el) {
+        if (el.disabled) return;
+        document
+          .querySelectorAll(".selected")
+          .forEach((e) => e.classList.remove("selected"));
+        selected = { value, el };
+        el.classList.add("selected");
+        feedback("Move it to its place.");
+      }
+      function place(value) {
+        if (!selected || state().done || activity.locked) return;
+        const source = selected.value,
+          el = selected.el,
+          t = task();
+        el.classList.remove("selected");
+        selected = null;
+        if (t.type === "match") {
+          if (t.answer[source] === value) {
+            activity.matches.push([source, value]);
+            el.disabled = true;
+            el.classList.add("done");
+            const target = $("task").querySelector(`[data-drop="${value}"]`);
+            target.classList.add("done");
+            drawMatches();
+            feedback("A perfect pair!", "success");
+            tone();
+            if (activity.matches.length === t.words.length) win();
+          } else wrong(`${source} → ${value}`);
+        } else if (t.type === "gap") {
+          if (source === t.answer) win();
+          else wrong(source);
+        } else if (t.type === "doors") {
+          if (value === t.answer) win();
+          else wrong(value);
+        } else if (t.type === "filter") {
+          if (value !== "bag") return;
+          if (!activity.values.includes(source)) {
+            activity.values.push(source);
+            el.classList.add("done");
+          }
+          $("bag-items").textContent = activity.values.join(" · ");
+        } else if (t.type === "order" || t.type === "sentence") {
+          const pos = Number(value);
+          if (!Number.isInteger(pos) || pos < 0 || pos >= t.answer.length)
+            return;
+          activity.slots = activity.slots.map((v) => (v === source ? null : v));
+          activity.slots[pos] = source;
+          refreshSlots();
+        }
+      }
+      function refreshSlots() {
+        const t = task();
+        $("task")
+          .querySelectorAll("[data-drop]")
+          .forEach((el, i) => {
+            const o = t.options.find((o) => o[0] === activity.slots[i]);
+            el.innerHTML = o
+              ? t.type === "order"
+                ? `<span>${esc(o[1])}<br><small>${esc(o[2])}</small></span>`
+                : esc(o[2])
+              : String(i + 1);
+          });
+        $("bank")
+          .querySelectorAll("button")
+          .forEach((el) =>
+            el.classList.toggle(
+              "done",
+              activity.slots.includes(el.dataset.value),
+            ),
+          );
+      }
+      function drawMatches() {
+        const svg = $("matches");
+        if (!svg) return;
+        const b = $("task").getBoundingClientRect();
+        svg.innerHTML = activity.matches
+          .map(([a, c]) => {
+            const from = $("task")
+                .querySelector(`[data-action="source"][data-value="${a}"]`)
+                .getBoundingClientRect(),
+              to = $("task")
+                .querySelector(`[data-drop="${c}"]`)
+                .getBoundingClientRect();
+            return `<line x1="${from.right - b.left}" y1="${from.top + from.height / 2 - b.top}" x2="${to.left - b.left}" y2="${to.top + to.height / 2 - b.top}" stroke="#278268" stroke-width="7" stroke-linecap="round"/>`;
+          })
+          .join("");
+      }
+      function check() {
+        const t = task();
+        let ok = false,
+          detail = "";
+        if (t.type === "filter") {
+          ok =
+            t.answer.length === activity.values.length &&
+            t.answer.every((v) => activity.values.includes(v));
+          detail = activity.values.join(", ");
+        } else if (t.type === "keyboard") {
+          ok = activity.typed === t.answer;
+          detail = activity.typed || "No letter";
+        } else {
+          ok = t.answer.every((v, i) => activity.slots[i] === v);
+          detail = activity.slots.filter(Boolean).join(" ");
+        }
+        if (ok) win();
+        else wrong(detail);
+      }
+      function flip(value, el) {
+        if (activity.busy || activity.flipped.includes(value) || el.disabled)
+          return;
+        const t = task(),
+          card = t.cards[Number(value)];
+        el.textContent = card[2];
+        el.classList.add("selected");
+        activity.flipped.push(value);
+        if (activity.flipped.length !== 2) return;
+        const [a, b] = activity.flipped.map(Number);
+        if (
+          t.cards[a][0] === t.cards[b][0] &&
+          t.cards[a][1] !== t.cards[b][1]
+        ) {
+          activity.pairs.push(t.cards[a][0]);
+          activity.flipped.forEach((v) => {
+            const e = $("task").querySelector(`[data-value="${v}"]`);
+            e.disabled = true;
+            e.classList.add("done");
+            e.classList.remove("selected");
+          });
+          activity.flipped = [];
+          tone();
+          feedback("A pair! Well done!", "success");
+          if (activity.pairs.length === t.answer.length) win();
+        } else {
+          activity.busy = true;
+          wrong(`${t.cards[a][2]} + ${t.cards[b][2]}`);
+          if (!activity.locked)
+            later(() => {
+              activity.flipped.forEach((v) => {
+                const e = $("task").querySelector(`[data-value="${v}"]`);
+                e.textContent = "❄️";
+                e.classList.remove("selected");
+              });
+              activity.flipped = [];
+              activity.busy = false;
+            }, 900);
+        }
+      }
+      function renderSummary() {
+        const errors = states.flatMap((s, i) =>
+          s.tasks.flatMap((r, j) => (r.errors.length ? [{ i, j, r }] : [])),
+        );
+        $("task").innerHTML =
+          `<div class="reward">🐧 ⭐ 🦊</div><div class="prompt">${states.filter((_, i) => earned(i)).length} stars · ${states.filter((_, i) => finished(i)).length} steps</div><p class="hint">Speaking stars mean “I practised”. Your voice was not checked.</p>${errors.length ? `<h2>Let's remember</h2><div class="review">${errors.map(({ i, j, r }) => `<p><strong>${i + 1}. ${esc(slides[i].title)}</strong><br>Your try: ${esc(r.errors.join(" / "))}<br>${esc(slides[i].tasks[j].explain)}<br><span class="hint">${r.errors.length} ${r.errors.length === 1 ? "try" : "tries"} to practise${r.assisted ? " · Pip helped" : ""}</span></p>`).join("")}</div>` : '<p class="prompt">You did it! A happy winter day. ❄️</p>'}<div class="row panel">${errors.length ? button("Practise mistakes", "review", "", "primary") : ""}${button("Play again", "restart")}</div>`;
+        feedback(
+          "You read, found words and spoke English. Great work!",
+          "success",
+        );
+      }
+      function go(delta) {
+        if ($("modal").hidden === false) return;
+        if (delta > 0 && !finished(index)) return;
+        if (delta > 0 && reviewQueue.length) {
+          reviewPosition++;
+          if (reviewPosition < reviewQueue.length) {
+            index = reviewQueue[reviewPosition];
+          } else {
+            reviewQueue = [];
+            index = 15;
+          }
+        } else index = Math.max(0, Math.min(15, index + delta));
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      function act(el) {
+        if (!el || el.disabled) return;
+        const a = el.dataset.action,
+          v = el.dataset.value;
+        if (a === "camera") {
+          toggleCamera();
+          return;
+        }
+        if (a === "sound") {
+          muted = !muted;
+          $("sound").textContent = `Sound: ${muted ? "off" : "on"}`;
+          if (muted && window.speechSynthesis) speechSynthesis.cancel();
+          return;
+        }
+        if (a === "help") {
+          cancelDrag();
+          modalReturn = document.activeElement;
+          $("modal").hidden = false;
+          $("modal").querySelector("button").focus();
+          return;
+        }
+        if (a === "close") {
+          $("modal").hidden = true;
+          modalReturn?.focus();
+          return;
+        }
+        if (!$("modal").hidden) return;
+        if (a === "back") {
+          go(-1);
+          return;
+        }
+        if (a === "next") {
+          go(1);
+          return;
+        }
+        if (a === "restart") {
+          states.forEach((s) => {
+            s.phase = 0;
+            s.tasks.forEach((r) =>
+              Object.assign(r, {
+                tries: 0,
+                done: false,
+                assisted: false,
+                errors: [],
+                value: null,
+              }),
+            );
+          });
+          index = 0;
+          ending = "";
+          reviewQueue = [];
+          render();
+          return;
+        }
+        if (a === "review") {
+          reviewQueue = states
+            .map((s, i) => (s.tasks.some((t) => t.errors.length) ? i : -1))
+            .filter((i) => i >= 0);
+          reviewPosition = 0;
+          reviewQueue.forEach((i) => {
+            states[i].phase = 0;
+            states[i].tasks.forEach((r) =>
+              Object.assign(r, {
+                tries: 0,
+                done: false,
+                assisted: false,
+                errors: [],
+                value: null,
+              }),
+            );
+          });
+          index = reviewQueue[0];
+          render();
+          window.scrollTo(0, 0);
+          return;
+        }
+        if (a === "phase") {
+          states[index].phase++;
+          render();
+          return;
+        }
+        if (a === "hear") {
+          say(spokenText());
+          return;
+        }
+        if (a === "guided") {
+          complete();
+          return;
+        }
+        if (state()?.done || activity.locked) return;
+        if (a === "pick") choose(v, el);
+        else if (a === "source") selectSource(v, el);
+        else if (a === "target") place(v);
+        else if (a === "check") check();
+        else if (a === "reset") {
+          selected = null;
+          renderTask();
+          feedback("Try a new order.");
+        } else if (a === "memory") flip(v, el);
+        else if (a === "letter") {
+          activity.typed = v;
+          $("typed").textContent = v;
+        } else if (a === "erase") {
+          activity.typed = "";
+          $("typed").textContent = "_";
+        } else if (a === "said") complete();
+        else if (a === "catchStart") startCatch();
+        else if (a === "pause") {
+          activity.paused = !activity.paused;
+          el.textContent = activity.paused ? "Resume" : "Pause";
+        }
+      }
+      // Drag and click share one task engine. A dropped card is checked only once.
+      function targetAt(x, y, selector = "button:not(:disabled)") {
+        const e = document.elementFromPoint(x, y)?.closest(selector);
+        return e && (!$("modal").hidden ? !e.closest("#modal") : false)
+          ? null
+          : e;
+      }
+      function beginDrag(el, x, y, source) {
+        if (
+          !el ||
+          el.disabled ||
+          !el.dataset.drag ||
+          activity.locked ||
+          state()?.done
+        )
+          return;
+        selectSource(el.dataset.value, el);
+        drag = { el, source, x, y };
+        el.classList.add("dragging");
+        const ghost = document.createElement("div");
+        ghost.id = "ghost";
+        ghost.className = "drag-ghost";
+        ghost.textContent = el.textContent;
+        document.body.append(ghost);
+        moveDrag(x, y);
+      }
+      function moveDrag(x, y) {
+        if (!drag) return;
+        $("ghost").style.left = x + "px";
+        $("ghost").style.top = y + "px";
+        document
+          .querySelectorAll(".targeted")
+          .forEach((e) => e.classList.remove("targeted"));
+        const target = targetAt(x, y, "[data-drop]");
+        target?.classList.add("targeted");
+        if (task()?.type === "match") {
+          const r = drag.el.getBoundingClientRect();
+          $("line-live").innerHTML =
+            `<line x1="${r.right}" y1="${r.top + r.height / 2}" x2="${x}" y2="${y}" stroke="#e1a624" stroke-width="7" stroke-linecap="round"/>`;
+        }
+      }
+      function endDrag(x, y) {
+        if (!drag) return;
+        const target = targetAt(x, y, "[data-drop]"),
+          value = target?.dataset.drop;
+        cancelDrag(false);
+        if (value !== undefined) place(value);
+        else feedback("No problem. Pick it up and try again.");
+      }
+      function cancelDrag(clearSelection = true) {
+        drag?.el.classList.remove("dragging");
+        $("ghost")?.remove();
+        $("line-live").innerHTML = "";
+        document
+          .querySelectorAll(".targeted")
+          .forEach((e) => e.classList.remove("targeted"));
+        drag = null;
+        if (clearSelection) {
+          selected?.el.classList.remove("selected");
+          selected = null;
+        }
+      }
+      let pointerStart = null,
+        suppressClickUntil = 0;
+      document.addEventListener("pointerdown", (e) => {
+        if (drag?.source === "hand") loseHand();
+        lastMouse = performance.now();
+        if (e.button !== 0) return;
+        const el = e.target.closest("[data-drag]");
+        if (el && !el.disabled)
+          pointerStart = { el, x: e.clientX, y: e.clientY };
+      });
+      document.addEventListener("pointermove", (e) => {
+        lastMouse = performance.now();
+        moveBasket(e.clientX);
+        if (
+          pointerStart &&
+          !drag &&
+          Math.hypot(e.clientX - pointerStart.x, e.clientY - pointerStart.y) > 8
+        ) {
+          beginDrag(pointerStart.el, e.clientX, e.clientY, "mouse");
+        }
+        if (drag?.source === "mouse") moveDrag(e.clientX, e.clientY);
+      });
+      document.addEventListener("pointerup", (e) => {
+        if (drag?.source === "mouse") {
+          endDrag(e.clientX, e.clientY);
+          suppressClickUntil = performance.now() + 350;
+        }
+        pointerStart = null;
+      });
+      document.addEventListener("pointercancel", () => {
+        pointerStart = null;
+        cancelDrag();
+      });
+      document.addEventListener("click", (e) => {
+        if (performance.now() < suppressClickUntil) return;
+        act(e.target.closest("button[data-action]"));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!$("modal").hidden) {
+          if (e.key === "Escape") act($("modal").querySelector("button"));
+          if (e.key === "Tab") {
+            e.preventDefault();
+            $("modal").querySelector("button").focus();
+          }
+          return;
+        }
+        if (
+          task()?.type === "catch" &&
+          ["ArrowRight", "ArrowLeft"].includes(e.key)
+        ) {
+          e.preventDefault();
+          const r = $("field").getBoundingClientRect();
+          moveBasket(
+            r.left +
+              (activity.basketX || 0) +
+              75 +
+              (e.key === "ArrowRight" ? 55 : -55),
+          );
+          return;
+        }
+        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") go(-1);
+        if (e.key === "Escape") cancelDrag();
+      });
+      window.addEventListener("resize", drawMatches);
+      // Falling words: one word at a time, in a data-defined cycle, without a time limit.
+      function moveBasket(clientX) {
+        const field = $("field");
+        if (!field) return;
+        const r = field.getBoundingClientRect();
+        activity.basketX = Math.max(
+          0,
+          Math.min(r.width - 150, clientX - r.left - 75),
+        );
+        $("basket").style.left = activity.basketX + "px";
+      }
+      function startCatch() {
+        if (activity.running) return;
+        activity.running = true;
+        activity.paused = false;
+        activity.values = [];
+        activity.cycle = 0;
+        activity.y = -96;
+        activity.prev = 0;
+        activity.basketX = ($("field").clientWidth - 150) / 2;
+        $("basket").style.left = activity.basketX + "px";
+        $("task").querySelector('[data-action="catchStart"]').disabled = true;
+        $("task").querySelector('[data-action="pause"]').disabled = false;
+        nextWord();
+        fallFrame = requestAnimationFrame(catchLoop);
+      }
+      function nextWord() {
+        const t = task();
+        let o = t.options[activity.cycle++ % t.options.length];
+        for (
+          let n = 0;
+          n < t.options.length && activity.values.includes(o[0]);
+          n++
+        )
+          o = t.options[activity.cycle++ % t.options.length];
+        activity.word = o;
+        activity.y = -96;
+        activity.wordX =
+          (0.12 + (activity.cycle % 3) * 0.3) *
+          Math.max(0, $("field").clientWidth - 120);
+        $("falling").textContent = o[2];
+      }
+      function catchLoop(now) {
+        if (
+          index === 15 ||
+          task()?.type !== "catch" ||
+          activity.locked ||
+          state().done
+        )
+          return;
+        const field = $("field");
+        if (!field) return;
+        const dt = activity.prev ? Math.min(60, now - activity.prev) : 0;
+        activity.prev = now;
+        if (
+          !activity.paused &&
+          !document.hidden &&
+          $("modal").hidden &&
+          (!cameraRunning || handVisible || now - lastMouse < 2000)
+        ) {
+          activity.y += dt * 0.075;
+          $("falling").style.transform =
+            `translate(${activity.wordX}px,${activity.y}px)`;
+          const basketY = field.clientHeight - 64;
+          if (
+            activity.y + 96 >= basketY &&
+            activity.y < basketY + 50 &&
+            activity.wordX + 120 > activity.basketX + 18 &&
+            activity.wordX < activity.basketX + 132
+          ) {
+            const v = activity.word[0];
+            if (task().answer.includes(v)) {
+              if (!activity.values.includes(v)) activity.values.push(v);
+              $("caught").textContent =
+                `${activity.values.length} / ${task().answer.length}`;
+              feedback("Nice catch!", "success");
+              tone();
+              if (activity.values.length === task().answer.length) {
+                win();
+                return;
+              }
+            } else {
+              wrong(v);
+              if (activity.locked) return;
+            }
+            nextWord();
+          } else if (activity.y > field.clientHeight) nextWord();
+        }
+        fallFrame = requestAnimationFrame(catchLoop);
+      }
+      // MediaPipe assets are version-pinned. WASM is part of the MediaPipe runtime.
+      const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
+      const MODEL =
+        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+      let landmarker = null,
+        stream = null,
+        cameraRunning = false,
+        cameraBusy = false,
+        cameraToken = 0,
+        handFrame = 0,
+        handVisible = false,
+        lastVideo = -1,
+        lastInfer = 0;
+      let smooth = null,
+        pinched = false,
+        needRelease = true,
+        holdTarget = null,
+        holdStart = 0,
+        holdFired = false,
+        swipeTrail = [],
+        lastSwipe = 0,
+        lastSeen = 0,
+        lastScroll = 0;
+      function resetHold() {
+        holdTarget = null;
+        holdStart = 0;
+        holdFired = false;
+        $("cursor").style.setProperty("--hold", "0%");
+      }
+      function stopCamera() {
+        cameraToken++;
+        cameraRunning = false;
+        cameraBusy = false;
+        cancelAnimationFrame(handFrame);
+        stream?.getTracks().forEach((t) => t.stop());
+        stream = null;
+        $("video").srcObject = null;
+        $("camera-box").hidden = true;
+        $("cursor").style.display = "none";
+        $("camera").disabled = false;
+        $("camera").textContent = "Start camera";
+        $("status").textContent = "Camera off. Mouse ready.";
+        loseHand();
+      }
+      async function toggleCamera() {
+        if (cameraRunning) {
+          stopCamera();
+          return;
+        }
+        if (cameraBusy) return;
+        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+          $("status").textContent =
+            "Camera needs HTTPS or localhost. Mouse is ready.";
+          return;
+        }
+        cameraBusy = true;
+        const token = ++cameraToken;
+        $("camera").disabled = true;
+        $("status").textContent = "Starting camera and loading hand tools…";
+        try {
+          const acquired = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user", width: 640, height: 480 },
+            audio: false,
+          });
+          if (token !== cameraToken) {
+            acquired.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          stream = acquired;
+          $("video").srcObject = stream;
+          await $("video").play();
+          if (!landmarker) {
+            const { HandLandmarker, FilesetResolver } = await import(
+              MP + "/vision_bundle.mjs"
+            );
+            const files = await FilesetResolver.forVisionTasks(MP + "/wasm");
+            const options = {
+              baseOptions: { modelAssetPath: MODEL, delegate: "GPU" },
+              runningMode: "VIDEO",
+              numHands: 1,
+              minHandDetectionConfidence: 0.55,
+              minHandPresenceConfidence: 0.55,
+              minTrackingConfidence: 0.55,
+            };
+            try {
+              landmarker = await HandLandmarker.createFromOptions(
+                files,
+                options,
+              );
+            } catch {
+              options.baseOptions.delegate = "CPU";
+              landmarker = await HandLandmarker.createFromOptions(
+                files,
+                options,
+              );
+            }
+          }
+          if (token !== cameraToken) return;
+          cameraRunning = true;
+          cameraBusy = false;
+          $("camera").disabled = false;
+          $("camera").textContent = "Stop camera";
+          $("camera-box").hidden = false;
+          $("status").textContent =
+            "Show one hand. Point to choose. Pinch to move.";
+          lastVideo = -1;
+          lastInfer = 0;
+          needRelease = true;
+          handFrame = requestAnimationFrame(handLoop);
+        } catch (e) {
+          if (token !== cameraToken) return;
+          stopCamera();
+          $("status").textContent =
+            e.name === "NotAllowedError"
+              ? "Camera permission was not given. Mouse is ready."
+              : e.name === "NotFoundError"
+                ? "No camera found. Mouse is ready."
+                : "Camera tools could not load. Check your connection, then try again. Mouse is ready.";
+        }
+      }
+      function loseHand() {
+        handVisible = false;
+        smooth = null;
+        pinched = false;
+        needRelease = true;
+        swipeTrail = [];
+        resetHold();
+        if (drag?.source === "hand") cancelDrag();
+        $("cursor").style.display = "none";
+      }
+      function distance(a, b) {
+        return Math.hypot(
+          a.x - b.x,
+          (a.y - b.y) *
+            ($("video").videoHeight / $("video").videoWidth || 0.75),
+        );
+      }
+      function handLoop(now) {
+        if (!cameraRunning) return;
+        try {
+          if (
+            !document.hidden &&
+            $("video").readyState >= 2 &&
+            $("video").currentTime !== lastVideo &&
+            now - lastInfer > 40
+          ) {
+            lastVideo = $("video").currentTime;
+            lastInfer = now;
+            const result = landmarker.detectForVideo($("video"), now);
+            if (result.landmarks.length) {
+              handVisible = true;
+              lastSeen = now;
+              processHand(result.landmarks[0], now);
+            } else if (handVisible && now - lastSeen > 240) {
+              loseHand();
+              $("status").textContent =
+                "Show one hand in good light. Mouse is always ready.";
+            }
+          }
+        } catch {
+          stopCamera();
+          $("status").textContent =
+            "Hand tracking stopped. Try Start camera again. Mouse is ready.";
+          return;
+        }
+        handFrame = requestAnimationFrame(handLoop);
+      }
+      function processHand(l, now) {
+        if (now - lastMouse < 1000) {
+          resetHold();
+          return;
+        }
+        const scale = Math.max(0.035, distance(l[0], l[9]));
+        const ratio = distance(l[4], l[8]) / scale;
+        const nextPinch = pinched ? ratio < 0.48 : ratio < 0.3;
+        const extended = (tip, pip) =>
+          distance(l[tip], l[0]) > distance(l[pip], l[0]) * 1.16;
+        const point = extended(8, 6) && !extended(12, 10) && !extended(16, 14);
+        const open = [
+          extended(8, 6),
+          extended(12, 10),
+          extended(16, 14),
+          extended(20, 18),
+        ].every(Boolean);
+        const raw = {
+          x: Math.max(0, Math.min(1, (1 - l[8].x - 0.12) / 0.76)) * innerWidth,
+          y: Math.max(0, Math.min(1, (l[8].y - 0.1) / 0.8)) * innerHeight,
+        };
+        smooth = smooth
+          ? {
+              x: smooth.x * 0.65 + raw.x * 0.35,
+              y: smooth.y * 0.65 + raw.y * 0.35,
+            }
+          : raw;
+        const { x, y } = smooth;
+        $("cursor").style.display = "block";
+        $("cursor").style.left = x + "px";
+        $("cursor").style.top = y + "px";
+        $("cursor").classList.toggle("pinch", nextPinch);
+        moveBasket(x);
+        if (needRelease) {
+          if (!nextPinch) needRelease = false;
+          pinched = nextPinch;
+          return;
+        }
+        if (nextPinch && !pinched) {
+          resetHold();
+          beginDrag(targetAt(x, y, "[data-drag]"), x, y, "hand");
+        }
+        if (nextPinch && drag?.source === "hand") moveDrag(x, y);
+        if (!nextPinch && pinched && drag?.source === "hand") endDrag(x, y);
+        pinched = nextPinch;
+        if (point && !pinched && !drag) {
+          const el = targetAt(x, y);
+          if (el !== holdTarget) {
+            holdTarget = el;
+            holdStart = now;
+            holdFired = false;
+          }
+          if (el && !holdFired) {
+            const p = Math.min(1, (now - holdStart) / 800);
+            $("cursor").style.setProperty("--hold", p * 100 + "%");
+            if (p === 1) {
+              holdFired = true;
+              act(el);
+            }
+          } else $("cursor").style.setProperty("--hold", "0%");
+        } else resetHold();
+        if (
+          open &&
+          !pinched &&
+          !drag &&
+          $("modal").hidden &&
+          task()?.type !== "catch"
+        ) {
+          swipeTrail.push({ x: 1 - l[9].x, y: l[9].y, t: now });
+          swipeTrail = swipeTrail.filter((p) => now - p.t < 500);
+          const first = swipeTrail[0],
+            last = swipeTrail[swipeTrail.length - 1];
+          if (
+            first &&
+            now - lastSwipe > 1200 &&
+            now - first.t > 140 &&
+            Math.abs(last.x - first.x) > 0.26 &&
+            Math.abs(last.y - first.y) < 0.15
+          ) {
+            lastSwipe = now;
+            swipeTrail = [];
+            go(last.x < first.x ? 1 : -1);
+          }
+        } else swipeTrail = [];
+        if (
+          (point || drag?.source === "hand") &&
+          (!holdTarget || drag) &&
+          (y < 36 || y > innerHeight - 36) &&
+          now - lastScroll > 60
+        ) {
+          const scroller = $("modal").hidden
+            ? window
+            : $("modal").querySelector(".modal-inner");
+          scroller.scrollBy(0, y < 36 ? -24 : 24);
+          lastScroll = now;
+        }
+        $("status").textContent = pinched
+          ? "Pinch: move, then open to drop."
+          : point
+            ? "Point: hold still to choose."
+            : "Hand found. Point one finger to choose.";
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          loseHand();
+          activity.prev = 0;
+        }
+      });
+      window.addEventListener("pagehide", () => {
+        stopCamera();
+        landmarker?.close();
+        landmarker = null;
+        if (window.speechSynthesis) speechSynthesis.cancel();
+      });
+      render();
+    </script>
+  </body>
+</html>
